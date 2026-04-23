@@ -1,0 +1,176 @@
+name: Release To K8s
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pragmatamods-release
+  cancel-in-progress: true
+
+env:
+  APP_NAME: pragmatamods
+  APP_REPOSITORY: gateszhangc/pragmatamods
+  IMAGE_REPOSITORY: ghcr.io/gateszhangc/pragmatamods
+  IMAGE_CACHE_REPOSITORY: ghcr.io/gateszhangc/pragmatamods-cache
+  IMAGE_TAG: ${{ github.sha }}
+  BUILD_NAMESPACE: build-jobs
+  BUILD_JOB_SECRET: pragmatamods-build-ghcr
+  FLEET_REPO: gateszhangc/k8s-fleet
+  FLEET_TENANT_PATH: tenants/pragmatamods/kustomization.yaml
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Build site
+        run: npm run build
+
+      - name: Run browser tests
+        run: npm run test:browser
+
+  build-image:
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - name: Configure kubectl
+        run: |
+          echo "${{ secrets.KUBECONFIG_B64 }}" | base64 --decode > "$RUNNER_TEMP/kubeconfig"
+          echo "KUBECONFIG=$RUNNER_TEMP/kubeconfig" >> "$GITHUB_ENV"
+
+      - name: Trigger Kaniko build job
+        run: |
+          kubectl delete job ${APP_NAME}-build-${GITHUB_SHA::12} -n ${BUILD_NAMESPACE} --ignore-not-found=true
+          cat <<EOF | kubectl apply -f -
+          apiVersion: batch/v1
+          kind: Job
+          metadata:
+            name: ${APP_NAME}-build-${GITHUB_SHA::12}
+            namespace: ${BUILD_NAMESPACE}
+            labels:
+              app.kubernetes.io/name: ${APP_NAME}
+              app.kubernetes.io/component: image-build
+              app.kubernetes.io/part-of: ${APP_NAME}
+          spec:
+            backoffLimit: 0
+            ttlSecondsAfterFinished: 86400
+            template:
+              metadata:
+                labels:
+                  app.kubernetes.io/name: ${APP_NAME}
+                  app.kubernetes.io/component: image-build
+                  app.kubernetes.io/part-of: ${APP_NAME}
+              spec:
+                restartPolicy: Never
+                initContainers:
+                  - name: checkout
+                    image: alpine/git:2.47.2
+                    command: ["/bin/sh", "-lc"]
+                    args:
+                      - |
+                        set -eu
+                        git clone --depth 1 "https://github.com/${APP_REPOSITORY}.git" /workspace
+                        cd /workspace
+                        git fetch origin "${GITHUB_SHA}" --depth=1
+                        git checkout "${GITHUB_SHA}"
+                    volumeMounts:
+                      - name: workspace
+                        mountPath: /workspace
+                containers:
+                  - name: kaniko
+                    image: gcr.io/kaniko-project/executor:v1.23.2-debug
+                    args:
+                      - --context=dir:///workspace
+                      - --dockerfile=/workspace/Dockerfile
+                      - --destination=${IMAGE_REPOSITORY}:${IMAGE_TAG}
+                      - --cache=true
+                      - --cache-repo=${IMAGE_CACHE_REPOSITORY}
+                    volumeMounts:
+                      - name: workspace
+                        mountPath: /workspace
+                      - name: docker-config
+                        mountPath: /kaniko/.docker
+                volumes:
+                  - name: workspace
+                    emptyDir: {}
+                  - name: docker-config
+                    secret:
+                      secretName: ${BUILD_JOB_SECRET}
+          EOF
+
+      - name: Wait for build job
+        run: |
+          kubectl wait --for=condition=complete --timeout=25m job/${APP_NAME}-build-${GITHUB_SHA::12} -n ${BUILD_NAMESPACE}
+
+      - name: Print build logs on failure
+        if: failure()
+        run: kubectl logs -n ${BUILD_NAMESPACE} job/${APP_NAME}-build-${GITHUB_SHA::12} --all-containers=true
+
+  update-fleet:
+    needs: build-image
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out fleet repo
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.FLEET_REPO }}
+          token: ${{ secrets.FLEET_REPO_PAT }}
+          path: k8s-fleet
+
+      - name: Update image tag
+        env:
+          FILE_PATH: ${{ env.FLEET_TENANT_PATH }}
+          IMAGE_TAG: ${{ env.IMAGE_TAG }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+          from pathlib import Path
+
+          path = Path("k8s-fleet") / os.environ["FILE_PATH"]
+          content = path.read_text()
+          updated, count = re.subn(
+              r'(^\s*newTag:\s*).*$',
+              rf'\1"{os.environ["IMAGE_TAG"]}"',
+              content,
+              count=1,
+              flags=re.MULTILINE,
+          )
+          if count != 1:
+              raise SystemExit("Expected exactly one newTag entry to update.")
+          path.write_text(updated)
+          PY
+
+      - name: Commit fleet update
+        env:
+          IMAGE_TAG: ${{ env.IMAGE_TAG }}
+        run: |
+          cd k8s-fleet
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$FLEET_TENANT_PATH"
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git commit -m "chore: release pragmatamods ${IMAGE_TAG}"
+          git push origin HEAD:main

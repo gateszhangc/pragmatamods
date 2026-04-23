@@ -1,0 +1,29 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="orbital" x1="96" y1="72" x2="428" y2="440" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#97F0FF" />
+      <stop offset="1" stop-color="#216A85" />
+    </linearGradient>
+    <linearGradient id="flare" x1="342" y1="128" x2="410" y2="196" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFD1AA" />
+      <stop offset="1" stop-color="#FF8C46" />
+    </linearGradient>
+    <radialGradient id="core" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(240 238) rotate(47.7263) scale(136.677)">
+      <stop stop-color="#E7FBFF" />
+      <stop offset="0.58" stop-color="#91EDFF" />
+      <stop offset="1" stop-color="#0D2B43" />
+    </radialGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="#07111A" />
+  <rect x="16" y="16" width="480" height="480" rx="108" stroke="rgba(151,240,255,0.22)" />
+  <circle cx="256" cy="256" r="184" stroke="url(#orbital)" stroke-width="2" stroke-opacity="0.4" />
+  <circle cx="256" cy="256" r="126" stroke="#97F0FF" stroke-width="1.5" stroke-opacity="0.24" stroke-dasharray="8 12" />
+  <circle cx="256" cy="256" r="72" fill="url(#core)" />
+  <circle cx="256" cy="256" r="28" fill="#07111A" />
+  <path d="M112 324C156 286.667 220 249.6 304 212.8C360 188.267 400 154 424 110" stroke="#97F0FF" stroke-width="18" stroke-linecap="round" stroke-opacity="0.14" />
+  <circle cx="374" cy="150" r="32" fill="url(#flare)" />
+  <circle cx="374" cy="150" r="13" fill="#FFF4E6" />
+  <path d="M144 112H214" stroke="#97F0FF" stroke-width="4" stroke-linecap="round" />
+  <path d="M144 132H186" stroke="#97F0FF" stroke-width="4" stroke-linecap="round" stroke-opacity="0.55" />
+  <path d="M132 392H240" stroke="#97F0FF" stroke-width="4" stroke-linecap="round" stroke-opacity="0.24" />
+</svg>

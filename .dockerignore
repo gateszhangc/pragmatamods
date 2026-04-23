@@ -1,9 +1,12 @@
 .git
 .github
+.astro
 node_modules
+dist
 playwright-report
 test-results
 tasks
+docs
 brand
 scripts
 tests

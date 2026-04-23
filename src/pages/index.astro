@@ -1,0 +1,177 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import {
+  faqItems,
+  featureNotes,
+  heroSignals,
+  homeCards,
+  siteDescription,
+  siteName,
+  siteUrl
+} from "../data/site";
+
+const pageDescription =
+  "Pragmata Mods is an unofficial guide for players tracking the keyword `pragmata mods`, with editorial coverage of likely mod categories, install steps, and compatibility questions.";
+
+const structuredData = [
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: siteName,
+    url: siteUrl,
+    description: pageDescription,
+    about: {
+      "@type": "Thing",
+      name: "Pragmata mods"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqItems.slice(0, 4).map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer
+      }
+    }))
+  }
+];
+---
+
+<BaseLayout
+  title={siteName}
+  description={pageDescription}
+  path="/"
+  structuredData={structuredData}
+>
+  <section class="hero-grid">
+    <div class="panel hero-copy">
+      <div class="page-heading">
+        <p class="eyebrow">Unofficial Editorial Resource</p>
+        <h1 class="hero-title">Pragmata Mods</h1>
+        <p class="hero-dek">
+          A static SEO hub built around the keyword <strong>`pragmata mods`</strong>, focused on
+          the questions players search first: what kinds of mods matter, how to install them
+          safely, and what to verify before stacking community tweaks on PC.
+        </p>
+      </div>
+      <div class="hero-actions">
+        <a class="button button-primary" href="/best-pragmata-mods/">Explore the watch list</a>
+        <a class="button button-secondary" href="/how-to-install-pragmata-mods/">
+          Follow the install guide
+        </a>
+      </div>
+      <div class="signal-strip">
+        {
+          heroSignals.map((signal) => (
+            <div class="signal-line">
+              <strong>{signal.label}</strong>
+              <span>{signal.value}</span>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <aside class="hero-orbit" aria-label="Pragmata Mods visual signal">
+      <div class="orbit-core"></div>
+      <div class="orbit-node"></div>
+      <div class="orbit-node-secondary"></div>
+      <div class="hero-matrix">
+        <div class="signal-card">
+          <strong>Signal</strong>
+          <span>Track high-interest PC tweaks without pretending to be an official mod portal.</span>
+        </div>
+        <div class="signal-card">
+          <strong>Shape</strong>
+          <span>Editorial first: best mod categories, install routine, compatibility FAQ.</span>
+        </div>
+        <div class="signal-card">
+          <strong>Scope</strong>
+          <span>No hosted executables, no fake lists, no inflated promises.</span>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <section class="content-panel">
+    <div class="section-heading">
+      <p class="eyebrow">Core Entry Points</p>
+      <h2>Three pages built for the real search intent behind “Pragmata mods”.</h2>
+      <p class="section-copy">
+        Players usually want a shortlist, a safe install process, and straight answers about
+        compatibility. The site structure stays narrow on purpose so every page has a clear SEO
+        job and a clear user job.
+      </p>
+    </div>
+    <div class="card-grid">
+      {
+        homeCards.map((card) => (
+          <a class="link-card" href={card.href}>
+            <p class="eyebrow">{card.eyebrow}</p>
+            <h3 class="link-card-title">{card.title}</h3>
+            <p class="body-copy">{card.description}</p>
+            <span class="link-card-arrow">Open page /&gt;</span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="split-grid">
+    <div class="content-panel">
+      <div class="section-heading">
+        <p class="eyebrow">What This Site Covers</p>
+        <h2>Useful mod ideas usually arrive before giant overhauls do.</h2>
+      </div>
+      <ul class="bullet-list">
+        {
+          featureNotes.map((note) => (
+            <li>{note}</li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="content-panel">
+      <div class="section-heading">
+        <p class="eyebrow">Unofficial Positioning</p>
+        <h2>Built for clarity, not hype.</h2>
+      </div>
+      <ul class="metric-list">
+        <li>
+          <strong>Content-first</strong>
+          {siteDescription}
+        </li>
+        <li>
+          <strong>Low-risk guidance</strong>
+          The advice focuses on backup habits, version checks, and clean rollback paths.
+        </li>
+        <li>
+          <strong>Internal navigation</strong>
+          Every major call to action keeps users inside the site instead of pushing them straight
+          to unvetted downloads.
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="content-panel">
+    <div class="section-heading">
+      <p class="eyebrow">FAQ Snapshot</p>
+      <h2>Fast answers for players who land on the keyword cold.</h2>
+    </div>
+    <div class="faq-stack">
+      {
+        faqItems.slice(0, 4).map((item, index) => (
+          <details class="faq-card" open={index === 0}>
+            <summary>{item.question}</summary>
+            <p class="faq-answer">{item.answer}</p>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

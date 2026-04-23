@@ -1,14 +1,20 @@
 {
-  "name": "artemis-2-wallpaper",
+  "name": "pragmatamods",
   "version": "1.0.0",
   "private": true,
-  "description": "Static Artemis II wallpaper site built from publicly released NASA imagery.",
+  "type": "module",
   "scripts": {
-    "start": "node server.js",
-    "test": "playwright test",
-    "test:browser": "playwright test"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test:browser": "playwright test",
+    "test:browser:prod": "PLAYWRIGHT_BASE_URL=https://pragmatamods.lol playwright test"
   },
-  "devDependencies": {
-    "@playwright/test": "^1.54.2"
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.2",
+    "@fontsource-variable/space-grotesk": "^5.2.10",
+    "@fontsource/space-mono": "^5.2.9",
+    "@playwright/test": "^1.59.1",
+    "astro": "^6.1.9"
   }
 }

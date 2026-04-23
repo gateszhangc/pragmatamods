@@ -1,0 +1,85 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { faqItems } from "../../data/site";
+
+const pageTitle = "Pragmata Mods FAQ";
+const pageDescription =
+  "A direct FAQ for Pragmata mods covering unofficial status, download policy, compatibility, safe installation habits, and why this site exists.";
+
+const structuredData = [
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqItems.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer
+      }
+    }))
+  }
+];
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  path="/pragmata-mods-faq/"
+  structuredData={structuredData}
+>
+  <section class="page-hero">
+    <p class="breadcrumbs">Home / FAQ</p>
+    <div class="page-heading">
+      <p class="eyebrow">Quick Reference</p>
+      <h1 class="page-title">Pragmata Mods FAQ</h1>
+      <p class="section-copy">
+        Straight answers for the main questions around the keyword <strong>pragmata mods</strong>:
+        what the site is, what it does not claim, how to think about compatibility, and how to
+        approach community tools without turning your install into guesswork.
+      </p>
+    </div>
+  </section>
+
+  <section class="faq-stack">
+    {
+      faqItems.map((item, index) => (
+        <details class="faq-card" open={index === 0}>
+          <summary>{item.question}</summary>
+          <p class="faq-answer">{item.answer}</p>
+        </details>
+      ))
+    }
+  </section>
+
+  <section class="split-grid">
+    <div class="content-panel">
+      <div class="section-heading">
+        <p class="eyebrow">Route Map</p>
+        <h2>Use the FAQ when you need the shortest path to confidence.</h2>
+      </div>
+      <ul class="metric-list">
+        <li>
+          <strong>Best Mods page</strong>
+          Best for understanding which mod categories are worth attention first.
+        </li>
+        <li>
+          <strong>Install Guide</strong>
+          Best for the step-by-step process once you are ready to test a mod safely.
+        </li>
+      </ul>
+    </div>
+
+    <div class="content-panel">
+      <div class="section-heading">
+        <p class="eyebrow">Trust Model</p>
+        <h2>The site is useful because it stays narrow.</h2>
+      </div>
+      <p class="detail-copy">
+        The fastest way to lose trust is to over-claim. This project stays search-friendly by
+        being explicit: unofficial, editorial, version-aware, and focused on safe process over
+        empty hype.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

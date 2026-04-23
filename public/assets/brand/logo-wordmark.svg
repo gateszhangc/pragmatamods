@@ -1,0 +1,31 @@
+<svg width="832" height="224" viewBox="0 0 832 224" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="wordmarkAccent" x1="32" y1="16" x2="274" y2="212" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#97F0FF" />
+      <stop offset="1" stop-color="#205E73" />
+    </linearGradient>
+    <linearGradient id="wordmarkWarm" x1="228" y1="40" x2="272" y2="84" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFD4B0" />
+      <stop offset="1" stop-color="#FF9550" />
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="816" height="208" rx="32" fill="#07111A" />
+  <rect x="8.75" y="8.75" width="814.5" height="206.5" rx="31.25" stroke="rgba(151,240,255,0.16)" stroke-width="1.5" />
+  <g transform="translate(28 20)">
+    <rect width="184" height="184" rx="40" fill="#0A1826" />
+    <circle cx="92" cy="92" r="68" stroke="url(#wordmarkAccent)" stroke-width="2" stroke-opacity="0.4" />
+    <circle cx="92" cy="92" r="46" stroke="#97F0FF" stroke-width="1.5" stroke-dasharray="6 7" stroke-opacity="0.25" />
+    <circle cx="92" cy="92" r="28" fill="url(#wordmarkAccent)" />
+    <circle cx="92" cy="92" r="9" fill="#07111A" />
+    <circle cx="138" cy="58" r="12" fill="url(#wordmarkWarm)" />
+  </g>
+  <text x="248" y="95" fill="#F2F7FF" font-size="54" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif" font-weight="700" letter-spacing="6">
+    PRAGMATA
+  </text>
+  <text x="248" y="154" fill="#97F0FF" font-size="54" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif" font-weight="700" letter-spacing="7">
+    MODS
+  </text>
+  <text x="250" y="188" fill="#8DA5BC" font-size="15" font-family="SFMono-Regular, Menlo, Consolas, monospace" letter-spacing="4">
+    unofficial editorial resource / guides / faq / watch list
+  </text>
+</svg>

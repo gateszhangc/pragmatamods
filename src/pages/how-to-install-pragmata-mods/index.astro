@@ -1,0 +1,84 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { installSteps } from "../../data/site";
+
+const pageTitle = "How to Install Pragmata Mods";
+const pageDescription =
+  "A clear, low-risk workflow for installing Pragmata mods on PC: record your baseline, back up saves, read prerequisites, test one change at a time, and re-check after patches.";
+
+const structuredData = [
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name: pageTitle,
+    description: pageDescription,
+    step: installSteps.map((item) => ({
+      "@type": "HowToStep",
+      name: item.title,
+      text: item.body
+    }))
+  }
+];
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  path="/how-to-install-pragmata-mods/"
+  structuredData={structuredData}
+>
+  <section class="page-hero">
+    <p class="breadcrumbs">Home / Install Guide</p>
+    <div class="page-heading">
+      <p class="eyebrow">Low-Risk Workflow</p>
+      <h1 class="page-title">How to Install Pragmata Mods</h1>
+      <p class="section-copy">
+        Installing Pragmata mods safely is mostly about discipline. The right routine is slow,
+        observable, and reversible: know your version, back up everything touched, introduce one
+        change at a time, and document enough detail to roll back without guessing.
+      </p>
+    </div>
+    <div class="page-actions">
+      <a class="button button-primary" href="/pragmata-mods-faq/">Check the FAQ</a>
+      <a class="button button-secondary" href="/best-pragmata-mods/">Return to the watch list</a>
+    </div>
+  </section>
+
+  <section class="section-grid">
+    {
+      installSteps.map((item, index) => (
+        <article class="step-card">
+          <p class="eyebrow">Step {index + 1}</p>
+          <h2>{item.title}</h2>
+          <p class="step-body">{item.body}</p>
+        </article>
+      ))
+    }
+  </section>
+
+  <section class="split-grid">
+    <div class="content-panel">
+      <div class="section-heading">
+        <p class="eyebrow">Before You Start</p>
+        <h2>Assume every mod is version-sensitive until proven otherwise.</h2>
+      </div>
+      <ul class="check-list">
+        <li>Do not trust an old compatibility claim after a new game patch lands.</li>
+        <li>Keep one untouched profile so you can compare bugs against a clean state.</li>
+        <li>Never stack visual presets, utilities, and input tweaks all at once on the first run.</li>
+      </ul>
+    </div>
+
+    <div class="content-panel">
+      <div class="section-heading">
+        <p class="eyebrow">Editorial Boundary</p>
+        <h2>No hosted files, no mystery installers.</h2>
+      </div>
+      <p class="detail-copy">
+        This site explains the install process but does not mirror mod archives. That keeps the
+        project aligned with its purpose: help players understand the workflow instead of acting as
+        an unverified download host.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

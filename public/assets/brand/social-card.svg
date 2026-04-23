@@ -1,0 +1,48 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgA" x1="180" y1="46" x2="1114" y2="594" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0C1E2C" />
+      <stop offset="1" stop-color="#061018" />
+    </linearGradient>
+    <radialGradient id="pulse" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(820 182) rotate(125.838) scale(278.799 398.331)">
+      <stop stop-color="#97F0FF" stop-opacity="0.34" />
+      <stop offset="1" stop-color="#97F0FF" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="warm" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(926 146) rotate(120.202) scale(148.476 212.644)">
+      <stop stop-color="#FFB17B" stop-opacity="0.42" />
+      <stop offset="1" stop-color="#FFB17B" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="accent" x1="802" y1="142" x2="926" y2="266" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#97F0FF" />
+      <stop offset="1" stop-color="#1E5C72" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" rx="40" fill="url(#bgA)" />
+  <rect x="18" y="18" width="1164" height="594" rx="22" stroke="rgba(151,240,255,0.15)" stroke-width="2" />
+  <circle cx="850" cy="240" r="188" fill="url(#pulse)" />
+  <circle cx="932" cy="126" r="104" fill="url(#warm)" />
+  <path d="M84 484H1116" stroke="rgba(151,240,255,0.14)" stroke-width="2" />
+  <path d="M84 148H504" stroke="#97F0FF" stroke-width="4" stroke-linecap="round" />
+  <path d="M84 174H338" stroke="rgba(151,240,255,0.5)" stroke-width="3" stroke-linecap="round" />
+  <text x="84" y="116" fill="#97F0FF" font-size="22" font-family="SFMono-Regular, Menlo, Consolas, monospace" letter-spacing="7">
+    UNOFFICIAL EDITORIAL RESOURCE
+  </text>
+  <text x="84" y="310" fill="#F2F7FF" font-size="102" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif" font-weight="700" letter-spacing="8">
+    PRAGMATA
+  </text>
+  <text x="84" y="402" fill="#97F0FF" font-size="102" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif" font-weight="700" letter-spacing="10">
+    MODS
+  </text>
+  <text x="84" y="548" fill="#98AABF" font-size="28" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif" font-weight="500">
+    Best mod categories • Install workflow • FAQ • Clean internal navigation
+  </text>
+  <g transform="translate(700 100)">
+    <rect width="360" height="360" rx="64" fill="rgba(7,17,26,0.76)" />
+    <circle cx="180" cy="180" r="134" stroke="url(#accent)" stroke-width="3" stroke-opacity="0.38" />
+    <circle cx="180" cy="180" r="92" stroke="#97F0FF" stroke-width="2" stroke-dasharray="10 14" stroke-opacity="0.3" />
+    <circle cx="180" cy="180" r="56" fill="url(#accent)" />
+    <circle cx="180" cy="180" r="18" fill="#07111A" />
+    <circle cx="266" cy="116" r="24" fill="#FFAC70" />
+    <path d="M58 250C126 232.667 206.667 193.333 300 132" stroke="#97F0FF" stroke-width="20" stroke-linecap="round" stroke-opacity="0.15" />
+  </g>
+</svg>

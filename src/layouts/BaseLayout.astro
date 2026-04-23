@@ -1,0 +1,124 @@
+---
+import "@fontsource-variable/space-grotesk";
+import "@fontsource/space-mono/400.css";
+import "@fontsource/space-mono/700.css";
+import "../styles/global.css";
+import { navLinks, siteDescription, siteName, siteUrl } from "../data/site";
+
+interface Props {
+  title: string;
+  description?: string;
+  path?: string;
+  image?: string;
+  structuredData?: Array<Record<string, unknown>>;
+}
+
+const {
+  title,
+  description = siteDescription,
+  path = "/",
+  image = "/assets/brand/social-card.png",
+  structuredData = []
+} = Astro.props;
+
+const pageTitle = title === siteName ? siteName : `${title} | ${siteName}`;
+const canonical = new URL(path, siteUrl).toString();
+const imageUrl = new URL(image, siteUrl).toString();
+const currentPath = Astro.url.pathname;
+const schemas = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: siteName,
+    url: siteUrl,
+    description: siteDescription,
+    inLanguage: "en-US"
+  },
+  ...structuredData
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta
+      name="keywords"
+      content="pragmata mods, pragmata mod guide, how to install pragmata mods, best pragmata mods, pragmata mods faq"
+    />
+    <meta name="theme-color" content="#07111a" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/assets/brand/favicon.png" />
+    <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:alt" content="Pragmata Mods visual identity card" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+    {
+      schemas.map((schema) => (
+        <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+      ))
+    }
+  </head>
+  <body>
+    <div class="chrome-frame"></div>
+    <div class="noise-layer"></div>
+    <div class="site-shell">
+      <a class="skip-link" href="#content">Skip to content</a>
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Pragmata Mods home">
+          <img
+            src="/assets/brand/logo-wordmark.svg"
+            alt="Pragmata Mods"
+            width="832"
+            height="224"
+          />
+        </a>
+        <nav class="nav" aria-label="Primary">
+          {
+            navLinks.map((item) => (
+              <a
+                href={item.href}
+                class={currentPath === item.href ? "nav-link is-active" : "nav-link"}
+              >
+                {item.label}
+              </a>
+            ))
+          }
+        </nav>
+      </header>
+      <main id="content">
+        <slot />
+      </main>
+      <footer class="footer">
+        <div>
+          <p class="eyebrow">Pragmata Mods</p>
+          <p class="footer-copy">
+            Unofficial editorial resource for players tracking safe, high-value PC modding
+            ideas.
+          </p>
+        </div>
+        <div class="footer-links">
+          {
+            navLinks.map((item) => (
+              <a href={item.href}>{item.label}</a>
+            ))
+          }
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

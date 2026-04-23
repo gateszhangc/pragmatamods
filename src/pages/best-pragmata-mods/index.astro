@@ -1,0 +1,94 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { modCategories } from "../../data/site";
+
+const pageTitle = "Best Pragmata Mods to Watch First";
+const pageDescription =
+  "An editorial watch list of the best Pragmata mods to track first, covering camera tweaks, HUD cleanup, accessibility, performance presets, and quality-of-life utilities.";
+
+const structuredData = [
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: pageTitle,
+    itemListElement: modCategories.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.title,
+      description: item.summary
+    }))
+  }
+];
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  path="/best-pragmata-mods/"
+  structuredData={structuredData}
+>
+  <section class="page-hero">
+    <p class="breadcrumbs">Home / Best Mods</p>
+    <div class="page-heading">
+      <p class="eyebrow">Editorial Watch List</p>
+      <h1 class="page-title">Best Pragmata Mods to Watch First</h1>
+      <p class="section-copy">
+        This page ranks the <strong>types</strong> of Pragmata mods most likely to matter first on
+        PC. It avoids fake download claims and instead focuses on what usually delivers the most
+        value early: comfort, readability, control feel, and careful performance tuning.
+      </p>
+    </div>
+    <div class="page-actions">
+      <a class="button button-primary" href="/how-to-install-pragmata-mods/">Install safely</a>
+      <a class="button button-secondary" href="/pragmata-mods-faq/">Read the FAQ</a>
+    </div>
+  </section>
+
+  <section class="section-grid">
+    {
+      modCategories.map((item) => (
+        <article class="mod-card">
+          <p class="eyebrow">Priority Track</p>
+          <h2>{item.title}</h2>
+          <p class="detail-copy">{item.summary}</p>
+          <ul>
+            {item.indicators.map((indicator) => <li>{indicator}</li>)}
+          </ul>
+        </article>
+      ))
+    }
+  </section>
+
+  <section class="split-grid">
+    <div class="content-panel">
+      <div class="section-heading">
+        <p class="eyebrow">How to Use This List</p>
+        <h2>Start with narrow utilities before chasing giant bundles.</h2>
+      </div>
+      <ul class="check-list">
+        <li>Prioritize mods that improve readability, camera comfort, or input feel.</li>
+        <li>Prefer releases with version notes, screenshots, and clearly scoped file changes.</li>
+        <li>Wait on huge compilation packs until the community documents stable combinations.</li>
+      </ul>
+    </div>
+
+    <div class="content-panel">
+      <div class="section-heading">
+        <p class="eyebrow">Internal Routes</p>
+        <h2>Pair the watch list with the install workflow.</h2>
+      </div>
+      <ul class="metric-list">
+        <li>
+          <strong>Installation</strong>
+          Use the install guide to create backups, test one change at a time, and keep a rollback
+          log.
+        </li>
+        <li>
+          <strong>Compatibility</strong>
+          The FAQ page covers common questions about version drift, unofficial tools, and risk
+          management.
+        </li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

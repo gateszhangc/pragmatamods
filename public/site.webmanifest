@@ -1,0 +1,21 @@
+{
+  "name": "Pragmata Mods",
+  "short_name": "Pragmata Mods",
+  "description": "Unofficial editorial resource covering Pragmata mods, install notes, and FAQ content.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#07111a",
+  "theme_color": "#07111a",
+  "icons": [
+    {
+      "src": "/assets/brand/favicon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/brand/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

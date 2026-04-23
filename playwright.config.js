@@ -1,19 +1,22 @@
-const { defineConfig } = require("@playwright/test");
+import { defineConfig } from "@playwright/test";
 
-module.exports = defineConfig({
+const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? "http://127.0.0.1:4321";
+const useExternalBaseUrl = Boolean(process.env.PLAYWRIGHT_BASE_URL);
+
+export default defineConfig({
   testDir: "./tests",
   timeout: 30_000,
-  expect: {
-    timeout: 5_000
-  },
+  fullyParallel: true,
   use: {
-    baseURL: "http://127.0.0.1:4174",
+    baseURL,
     trace: "on-first-retry"
   },
-  webServer: {
-    command: "PORT=4174 node server.js",
-    url: "http://127.0.0.1:4174",
-    reuseExistingServer: false,
-    timeout: 120_000
-  }
+  webServer: useExternalBaseUrl
+    ? undefined
+    : {
+        command: "npm run dev -- --host 127.0.0.1 --port 4321",
+        url: "http://127.0.0.1:4321",
+        reuseExistingServer: false,
+        timeout: 120_000
+      }
 });
