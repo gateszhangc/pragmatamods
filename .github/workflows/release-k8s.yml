@@ -86,10 +86,16 @@ jobs:
                   - name: checkout
                     image: alpine/git:2.47.2
                     command: ["/bin/sh", "-lc"]
+                    env:
+                      - name: GIT_TOKEN
+                        valueFrom:
+                          secretKeyRef:
+                            name: github-repo-reader
+                            key: token
                     args:
                       - |
                         set -eu
-                        git clone --depth 1 "https://github.com/${APP_REPOSITORY}.git" /workspace
+                        git clone --depth 1 "https://x-access-token:${GIT_TOKEN}@github.com/${APP_REPOSITORY}.git" /workspace
                         cd /workspace
                         git fetch origin "${GITHUB_SHA}" --depth=1
                         git checkout "${GITHUB_SHA}"
